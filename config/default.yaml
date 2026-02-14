@@ -1,0 +1,57 @@
+# Single Table Synthesis - Default Configuration
+# ================================================
+# This file defines default parameters for the synthesis pipeline.
+# Override any parameter via CLI flags or by providing a custom config file.
+
+# Step 1: Data loading
+data:
+  # Use SDV demo dataset. Set to null and provide csv_path to use custom data.
+  demo_dataset: "fake_hotel_guests"
+  # Path to a custom CSV file (used when demo_dataset is null)
+  csv_path: null
+
+# Step 2: Metadata
+metadata:
+  # Path to a JSON metadata file (null = auto-detect from data)
+  json_path: null
+  # Auto-detection settings (used when json_path is null)
+  infer_sdtypes: true
+  infer_keys: "primary_only"
+
+# Step 3: Synthesizer selection
+synthesizer:
+  # One of: GaussianCopula, CTGAN, TVAE, CopulaGAN
+  type: "GaussianCopula"
+  # Common parameters
+  enforce_min_max_values: true
+  enforce_rounding: true
+  locales:
+    - "en_US"
+  # GaussianCopula-specific
+  default_distribution: "beta"
+  numerical_distributions: null
+  # CTGAN/TVAE-specific
+  epochs: 300
+  batch_size: 500
+  embedding_dim: 128
+  generator_dim: [256, 256]
+  discriminator_dim: [256, 256]
+  enable_gpu: true
+
+# Step 5: Sampling
+sampling:
+  num_rows: 500
+  max_tries_per_batch: 100
+  batch_size: null
+  output_file_path: null
+
+# Step 6: Evaluation
+evaluation:
+  verbose: true
+
+# Step 7: Save/Load
+output:
+  # Directory for saving synthesizer and synthetic data
+  dir: "output"
+  synthesizer_filename: "synthesizer.pkl"
+  synthetic_data_filename: "synthetic_data.csv"
